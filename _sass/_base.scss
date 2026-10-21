@@ -743,10 +743,32 @@ footer.sticky-bottom {
     padding: 0;
     margin-top: 0;
 
-    li {
-      margin-bottom: 1rem;
+    > li {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--global-divider-color);
+
+      &:last-child {
+        border-bottom: none;
+      }
 
       .preview {
+        width: 100%;
+        background: #fff; // paper figures have white backgrounds; keep them readable in dark mode
+        padding: 4px;
+        max-height: 240px;
+        object-fit: contain;
+      }
+
+      ul.highlights {
+        margin: 0.6rem 0 0.4rem;
+        padding-left: 1.2rem;
+        font-size: 0.9rem;
+        line-height: 1.45;
+
+        li {
+          margin-bottom: 0.2rem;
+        }
       }
 
       .abbr {
