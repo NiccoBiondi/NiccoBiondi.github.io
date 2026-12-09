@@ -86,3 +86,8 @@ biondi2021cl2r:
   - Formalizes **Compatible Lifelong Learning Representations (CL²R)**: updating the model must never make gallery features unusable for visual search.
   - Identifies **stationarity** as the key property and enforces both local and global stationarity during training.
   - Introduces new metrics for evaluating compatibility under catastrophic forgetting.
+
+giuliani2026continual:
+  - Formulates facial deepfake detection as **rehearsal-free dataset-incremental learning**: the task stays real-vs-fake while new generators arrive and past fakes are never stored.
+  - Proposes **CFD-RR**, which encodes each image by its cosine similarities to a fixed set of **real facial anchors** on a frozen backbone, so only a linear head (0.02M params) is updated.
+  - Introduces the **HQFD** benchmark (FFHQ vs. StyleGAN 1/2/3/XL and SD 1.4/2.1) and reaches the best forgetting and forward transfer on HQFD and CDDB.
