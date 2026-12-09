@@ -431,6 +431,12 @@ ninja.data = [{
           section: "News",},{id: "news-three-papers-accepted-at-neurips-2026-spherical-interpolation-for-backward-compatible-multimodal-representations-wasp-weakly-aligned-spatiotemporal-pairs-for-fetal-brain-mri-ultrasound-learning-and-distmoe-rehearsal-free-routing-in-mixture-of-experts-for-distributed-instruction-tuning",
           title: 'Three papers accepted at NeurIPS 2026: “Spherical Interpolation for Backward-Compatible Multimodal Representations”, “WASP:...',
           description: "",
+          section: "News",},{id: "news-our-paper-continual-facial-deepfake-detection-using-relative-representations-has-been-accepted-to-computer-vision-and-image-understanding-cviu-elsevier",
+          title: 'Our paper “Continual Facial Deepfake Detection Using Relative Representations” has been accepted to...',
+          description: "",
+          section: "News",},{id: "news-our-workshop-life-fg-lifelong-face-and-gesture-models-has-been-accepted-at-ieee-fg-2027-marrakesh-morocco-stay-tuned-for-the-call-for-papers",
+          title: 'Our workshop LIFE-FG: Lifelong Face and Gesture Models has been accepted at IEEE...',
+          description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
           description: "with background image",
@@ -476,6 +482,11 @@ ninja.data = [{
           description: "another project with an image 🎉",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_project/";
+            },},{id: "projects-continual-facial-deepfake-detection-using-relative-representations",
+          title: 'Continual Facial Deepfake Detection Using Relative Representations',
+          description: "Computer Vision and Image Understanding (CVIU), 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cfd-rr/";
             },},{id: "projects-pepr-privileged-event-based-predictive-regularization-for-domain-generalization",
           title: 'PEPR: Privileged Event-based Predictive Regularization for Domain Generalization',
           description: "CVPR 2026 Findings",
