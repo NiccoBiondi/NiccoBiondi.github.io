@@ -2,7 +2,7 @@
 layout: page
 title: "Continual Facial Deepfake Detection Using Relative Representations"
 description: Computer Vision and Image Understanding (CVIU), 2026
-img: assets/img/projects/cfd_rr/teaser.png
+img: assets/img/projects/cfd_rr/workflow_cfdrr.png
 importance: 2
 category: research
 permalink: /projects/cfd-rr/
@@ -201,9 +201,15 @@ _styles: >
 
 <!-- ===================== TEASER ===================== -->
 <div class="row justify-content-center mb-4">
-  <div class="col-md-10">
-    <!-- TODO: export Fig. 1 of the paper to assets/img/projects/cfd_rr/teaser.png -->
-    <img src="/assets/img/projects/cfd_rr/teaser.png" alt="CFD-RR overview" style="width:100%; border-radius:8px;" />
+  <div class="col-md-6 mb-2">
+    <img src="/assets/img/projects/cfd_rr/workflow_conventional.png" alt="Conventional continual deepfake detection" style="width:100%; border-radius:8px;" />
+    <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">(a) Conventional deepfake detection</div>
+  </div>
+  <div class="col-md-6 mb-2">
+    <img src="/assets/img/projects/cfd_rr/workflow_cfdrr.png" alt="CFD-RR continual deepfake detection" style="width:100%; border-radius:8px;" />
+    <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">(b) Our proposed CFD-RR</div>
+  </div>
+  <div class="col-md-12">
     <div class="caption mt-2" style="text-align:center; font-size:0.85rem; color:var(--global-text-color-light);">
       (a) Conventional detectors are fine-tuned on each new generator and forget earlier ones.
       (b) CFD-RR keeps a frozen backbone and a fixed set of real anchors, and updates only a
@@ -315,7 +321,6 @@ _styles: >
 
 <div class="row justify-content-center mt-3">
   <div class="col-md-10">
-    <!-- TODO: export Fig. 2 of the paper to assets/img/projects/cfd_rr/method.png -->
     <img src="/assets/img/projects/cfd_rr/method.png" alt="CFD-RR method" style="width:100%; border-radius:8px;" />
     <div class="caption mt-2" style="text-align:center; font-size:0.85rem; color:var(--global-text-color-light);">
       A frozen backbone embeds the input face, which is compared by cosine similarity with fixed
