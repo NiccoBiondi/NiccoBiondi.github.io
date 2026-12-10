@@ -44,11 +44,11 @@ correnti2026wasp:
 
 magrini2026pepr:
   - Uses **event cameras as privileged information**, available only at training time, to make a standalone RGB model robust to domain shift.
-  - Reframes learning using privileged information as **latent prediction**: the RGB encoder predicts event features instead of being forced to align with them, so it keeps its semantic detail.
+  - "Reframes learning using privileged information as **latent prediction**: the RGB encoder predicts event features instead of being forced to align with them, so it keeps its semantic detail."
   - Improves day-to-night and other domain shifts on both object detection and semantic segmentation.
 
 ricci2026negative:
-  - Targets **negative flips**: samples that the old model classified correctly and the updated model gets wrong after new classes are added.
+  - "Targets **negative flips**: samples that the old model classified correctly and the updated model gets wrong after new classes are added."
   - Preserves the old model's margins with an explicit **logit margin-calibration** term.
   - Adds a **double-source focal distillation** (old model + independently trained new model) so new classes stay accurate, reducing negative flips while keeping high overall accuracy.
 
@@ -78,16 +78,16 @@ vivoli2024comics:
   - Benchmarks several detection architectures, releasing code and weights for reproducible comparisons.
 
 barletti2022contrastive:
-  - Proposes **Contrastive Supervised Distillation (CSD)**: the student is contrastively distilled from the teacher using label information, reducing feature forgetting.
+  - "Proposes **Contrastive Supervised Distillation (CSD)**: the student is contrastively distilled from the teacher using label information, reducing feature forgetting."
   - Shows that feature forgetting in visual retrieval is **less catastrophic than in classification**.
   - "**Best Student Paper Award** at ICIAP 2021."
 
 biondi2021cl2r:
-  - Formalizes **Compatible Lifelong Learning Representations (CL²R)**: updating the model must never make gallery features unusable for visual search.
+  - "Formalizes **Compatible Lifelong Learning Representations (CL²R)**: updating the model must never make gallery features unusable for visual search."
   - Identifies **stationarity** as the key property and enforces both local and global stationarity during training.
   - Introduces new metrics for evaluating compatibility under catastrophic forgetting.
 
 giuliani2026continual:
-  - Formulates facial deepfake detection as **rehearsal-free dataset-incremental learning**: the task stays real-vs-fake while new generators arrive and past fakes are never stored.
+  - "Formulates facial deepfake detection as **rehearsal-free dataset-incremental learning**: the task stays real-vs-fake while new generators arrive and past fakes are never stored."
   - Proposes **CFD-RR**, which encodes each image by its cosine similarities to a fixed set of **real facial anchors** on a frozen backbone, so only a linear head (0.02M params) is updated.
   - Introduces the **HQFD** benchmark (FFHQ vs. StyleGAN 1/2/3/XL and SD 1.4/2.1) and reaches the best forgetting and forward transfer on HQFD and CDDB.

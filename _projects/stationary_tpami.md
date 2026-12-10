@@ -1,170 +1,11 @@
 ---
-layout: page
+layout: project
 title: "A Stationary (and Therefore Compatible) Representation is All You Need"
 description: IEEE Transactions on Pattern Analysis and Machine Intelligence, 2026
 img: assets/img/projects/stationary_tpami/teaser.png
 importance: 1
 category: research
 permalink: /projects/stationary-tpami/
-_styles: >
-  .project-header { text-align: center; margin-bottom: 2rem; }
-  .project-authors { font-size: 1.05rem; margin-bottom: 0.6rem; }
-  .project-authors a { color: var(--global-theme-color); }
-  .project-venue-badge {
-    display: inline-block;
-    background: var(--global-theme-color);
-    color: #fff;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 5px 16px;
-    border-radius: 20px;
-    margin-bottom: 1rem;
-  }
-  .project-links { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
-  .project-links a {
-    border: 1.5px solid var(--global-theme-color);
-    color: var(--global-theme-color);
-    padding: 5px 18px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
-  }
-  .project-links a:hover { background: var(--global-theme-color); color: #fff; text-decoration: none; }
-  .section-title {
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 2px solid var(--global-theme-color);
-    color: var(--global-text-color);
-  }
-  .tldr-wrapper {
-    background: var(--global-card-bg-color);
-    border-radius: 12px;
-    padding: 1.75rem 2rem;
-    margin: 1rem 0 2rem;
-    border: 1px solid var(--global-divider-color);
-  }
-  .tldr-depth-control { display: flex; justify-content: center; margin-bottom: 1.4rem; }
-  .tldr-depth-btn {
-    padding: 0.35rem 1.6rem;
-    border: 1.5px solid var(--global-theme-color);
-    background: transparent;
-    color: var(--global-theme-color);
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 500;
-    transition: background 0.15s, color 0.15s;
-    outline: none;
-  }
-  .tldr-depth-btn:first-child { border-radius: 20px 0 0 20px; border-right: none; }
-  .tldr-depth-btn:last-child  { border-radius: 0 20px 20px 0; border-left: none; }
-  .tldr-depth-btn:nth-child(2){ border-left: none; border-right: none; }
-  .tldr-depth-btn.tldr-active { background: var(--global-theme-color); color: #fff; }
-  .tldr-panel { font-size: 0.98rem; line-height: 1.75; text-align: justify; }
-  .tldr-tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--global-theme-color);
-    border: 1px solid var(--global-theme-color);
-    border-radius: 4px;
-    padding: 1px 6px;
-    margin-right: 0.5rem;
-    vertical-align: middle;
-  }
-  .contrib-card {
-    background: var(--global-card-bg-color);
-    border: 1px solid var(--global-divider-color);
-    border-radius: 10px;
-    padding: 1.2rem 1.4rem;
-    height: 100%;
-    transition: box-shadow 0.2s;
-  }
-  .contrib-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
-  .contrib-card-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.7rem;
-    height: 1.7rem;
-    background: var(--global-theme-color);
-    color: #fff;
-    border-radius: 50%;
-    font-size: 0.78rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-  }
-  .contrib-card h6 {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--global-theme-color);
-    margin-bottom: 0.4rem;
-  }
-  .contrib-card p { font-size: 0.88rem; line-height: 1.6; margin: 0; }
-  .method-box {
-    background: var(--global-card-bg-color);
-    border-left: 4px solid var(--global-theme-color);
-    border-radius: 0 8px 8px 0;
-    padding: 1.2rem 1.5rem;
-    margin: 1rem 0;
-    font-size: 0.95rem;
-    line-height: 1.7;
-  }
-  .results-highlight {
-    background: var(--global-card-bg-color);
-    border-radius: 8px;
-    padding: 1.2rem 1.5rem;
-    margin: 1rem 0;
-    border: 1px solid var(--global-divider-color);
-  }
-  .results-highlight table { width: 100%; font-size: 0.88rem; border-collapse: collapse; }
-  .results-highlight th { border-bottom: 2px solid var(--global-theme-color); padding: 0.3rem 0.6rem; text-align: center; font-weight: 700; }
-  .results-highlight td { padding: 0.3rem 0.6rem; text-align: center; border-bottom: 1px solid var(--global-divider-color); }
-  .results-highlight tr:last-child td { border-bottom: none; }
-  .results-highlight td.method-col { text-align: left; font-weight: 500; }
-  .results-highlight td.ours { color: var(--global-theme-color); font-weight: 700; }
-  .citation-block {
-    background: var(--global-card-bg-color);
-    border: 1px solid var(--global-divider-color);
-    border-radius: 8px;
-    padding: 1.2rem 1.5rem;
-    font-family: monospace;
-    font-size: 0.82rem;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    overflow-x: auto;
-    position: relative;
-  }
-  .copy-btn {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.6rem;
-    padding: 3px 10px;
-    font-size: 0.75rem;
-    border: 1px solid var(--global-theme-color);
-    color: var(--global-theme-color);
-    background: transparent;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-  }
-  .copy-btn:hover { background: var(--global-theme-color); color: #fff; }
-  .formula-box {
-    background: var(--global-card-bg-color);
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    margin: 0.8rem 0;
-    text-align: center;
-    font-style: italic;
-    font-size: 0.95rem;
-    border: 1px solid var(--global-divider-color);
-  }
 ---
 
 <!-- ===================== HEADER ===================== -->
@@ -179,9 +20,9 @@ _styles: >
     <span class="project-venue-badge">IEEE TPAMI 2026</span>
   </div>
   <div class="project-links">
-    <a href="https://www.computer.org/csdl/journal/tp/5555/01/11515089/2gpcsTtMN3i">📄 Paper</a>
-    <a href="https://arxiv.org/abs/YOUR_ARXIV_ID">arXiv</a>
-    <a href="https://github.com/YOUR_REPO">💻 Code</a>
+    <a href="https://www.computer.org/csdl/journal/tp/5555/01/11515089/2gpcsTtMN3i"><i class="fa-solid fa-file-lines"></i> Paper</a>
+    <a href="https://arxiv.org/abs/2606.12488"><i class="ai ai-arxiv"></i> arXiv</a>
+    <a href="https://github.com/miccunifi/iamcl2r"><i class="fa-brands fa-github"></i> Code</a>
   </div>
 </div>
 

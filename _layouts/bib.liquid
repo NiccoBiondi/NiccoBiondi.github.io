@@ -1,6 +1,6 @@
 ---
 ---
-<div class="row">
+<div class="row pub-card{% if entry.preview %} has-preview{% endif %}">
   {% if site.enable_publication_thumbnails %}
     <div class="col-sm-4 abbr">
       {%- if entry.abbr -%}
@@ -181,9 +181,11 @@
     <div class="periodical">
       {{ periodical | strip }}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% if entry.note %}
+      <div class="periodical">
+        {{ entry.note | strip }}
+      </div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
@@ -368,7 +370,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

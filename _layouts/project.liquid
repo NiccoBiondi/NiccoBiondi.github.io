@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% comment %}
+  Project page layout (styles in _sass/_project.scss).
+  Front matter:
+    title  - full paper title (hero heading)
+    short  - optional short name shown huge above the title (e.g. "PEPR")
+    _styles - optional page-only CSS, for anything _project.scss does not cover
+  The page body starts with the .project-header block (authors, venue badge, links).
+{% endcomment %}
+{% if page._styles %}
+  <style type="text/css">
+    {{ page._styles }}
+  </style>
+{% endif %}
+
+<div class="post project-page">
+  <header class="project-hero">
+    {% if page.short %}
+      <p class="project-short">
+        <span class="gradient-text">{{ page.short }}</span>
+      </p>
+    {% endif %}
+    <h1 class="project-title{% if page.short %} with-short{% endif %}">{{ page.title }}</h1>
+  </header>
+
+  <article>
+    {{ content }}
+  </article>
+</div>

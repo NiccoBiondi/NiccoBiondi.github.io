@@ -1,0 +1,434 @@
+/*******************************************************************************
+ * Project pages (layout: project). Shared by every page in _projects/.
+ * Product-page feel: big centered hero, generous section spacing,
+ * rounded cards, pill buttons, segmented TL;DR control.
+ ******************************************************************************/
+
+$p-display: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+$p-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+.project-page {
+  /* ---------- hero ---------- */
+  .project-hero {
+    text-align: center;
+    padding: 2.5rem 0 0.5rem;
+  }
+
+  .project-short {
+    font-family: $p-display;
+    font-weight: 800;
+    font-size: clamp(3.2rem, 9vw, 5.6rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: 0 0 0.9rem;
+
+    // keep the descender of the gradient text from being clipped
+    .gradient-text {
+      padding-bottom: 0.08em;
+    }
+  }
+
+  .project-title {
+    font-family: $p-display;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4.2vw, 2.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    max-width: 22em;
+    margin: 0 auto;
+    text-wrap: balance;
+
+    &.with-short {
+      font-weight: 600;
+      font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      max-width: 30em;
+    }
+  }
+
+  .project-header {
+    text-align: center;
+    margin: 1.4rem 0 2.8rem;
+  }
+
+  .project-authors {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+
+    a {
+      color: var(--global-theme-color);
+    }
+  }
+
+  .project-venue-badge {
+    display: inline-block;
+    background: var(--global-gradient);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.3rem 0.95rem;
+    border-radius: 999px;
+  }
+
+  .project-venue-note {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--global-text-color-light);
+    margin-left: 0.4rem;
+  }
+
+  .project-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1.1rem 0 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 42px;
+      padding: 0 1.15rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--global-text-color);
+      background: var(--global-card-bg-color);
+      border: 1px solid var(--global-pill-border);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &:first-child {
+        background: var(--global-text-color);
+        border-color: var(--global-text-color);
+        color: var(--global-bg-color);
+      }
+
+      &:hover {
+        color: #fff;
+        background: var(--global-gradient);
+        border-color: transparent;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(200, 81, 20, 0.22);
+        text-decoration: none;
+      }
+
+      &.link-soon {
+        opacity: 0.5;
+        cursor: default;
+        pointer-events: none;
+      }
+    }
+  }
+
+  /* ---------- figures ---------- */
+  article img,
+  article figure img {
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    background: var(--global-figure-bg);
+    border: 1px solid var(--global-card-border-color);
+  }
+
+  .caption {
+    font-size: 0.86rem !important;
+    color: var(--global-text-color-light) !important;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 46em;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ---------- sections ---------- */
+  .section-title {
+    font-family: $p-display;
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--global-text-color);
+    border-bottom: none;
+    margin: 4.5rem 0 1.8rem;
+    padding: 0;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--global-gradient);
+      margin: 0.75rem auto 0;
+    }
+  }
+
+  article h5 {
+    font-family: $p-display;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  article p {
+    line-height: 1.7;
+  }
+
+  /* ---------- TL;DR with segmented control ---------- */
+  .tldr-wrapper {
+    background: var(--global-pill-bg);
+    border-radius: 24px;
+    padding: 1.8rem 2.2rem 2rem;
+    margin: 1rem 0 2rem;
+    border: none;
+  }
+
+  .tldr-depth-btn {
+    padding: 0.4rem 1.3rem;
+    border: none !important;
+    border-radius: 999px !important;
+    background: transparent;
+    color: var(--global-text-color-light);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--global-text-color);
+    }
+
+    &.tldr-active {
+      background: var(--global-card-bg-color);
+      color: var(--global-text-color);
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.1),
+        0 0 0 1px var(--global-card-border-color);
+    }
+  }
+
+  .tldr-depth-control {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 4px;
+    gap: 2px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--global-text-color) 7%, transparent);
+  }
+
+  .tldr-panel {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    text-align: left;
+    max-width: 44em;
+    margin: 0 auto;
+  }
+
+  .tldr-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+    border: none;
+    background: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+    border-radius: 999px;
+    padding: 2px 9px;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* ---------- contribution cards ---------- */
+  .contrib-card {
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-card-border-color);
+    border-radius: 18px;
+    padding: 1.4rem 1.5rem;
+    height: 100%;
+    box-shadow: var(--global-card-shadow);
+    transition:
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+
+    &:hover {
+      box-shadow: var(--global-card-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    h6 {
+      font-family: $p-display;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--global-text-color);
+      margin-bottom: 0.45rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  .contrib-card-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--global-gradient);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .row.g-3 > [class*="col-"] {
+    margin-bottom: 1rem;
+  }
+
+  /* ---------- callouts ---------- */
+  .method-box,
+  .formula-box {
+    position: relative;
+    background: var(--global-pill-bg);
+    border: none;
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem 1.2rem 1.8rem;
+    margin: 1.2rem 0;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--global-gradient);
+    }
+  }
+
+  .formula-box {
+    text-align: center;
+    font-style: italic;
+  }
+
+  .img-placeholder {
+    background: var(--global-pill-bg);
+    border: 2px dashed var(--global-card-border-color);
+    border-radius: 14px;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- results tables ---------- */
+  .results-highlight {
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-card-border-color);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+
+    table {
+      width: 100%;
+      font-size: 0.88rem;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      border-bottom: 2px solid var(--global-text-color);
+      padding: 0.4rem 0.6rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 0.4rem 0.6rem;
+      text-align: center;
+      border-bottom: 1px solid var(--global-divider-color);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.method-col {
+      text-align: left;
+      font-weight: 500;
+    }
+
+    td.ours,
+    tr.ours td {
+      color: var(--global-theme-color);
+      font-weight: 700;
+    }
+
+    tr.ours td {
+      background: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
+    }
+
+    tr.ref td {
+      color: var(--global-text-color-light);
+      font-style: italic;
+    }
+  }
+
+  .results-caption {
+    font-size: 0.82rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.6rem;
+  }
+
+  /* ---------- citation ---------- */
+  .citation-block {
+    background: #16181d;
+    color: #e6e6ea;
+    border: none;
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    font-family: $p-mono;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e6e6ea;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background: var(--global-gradient);
+      border-color: transparent;
+      color: #fff;
+    }
+  }
+}

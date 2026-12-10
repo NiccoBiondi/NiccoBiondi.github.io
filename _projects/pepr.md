@@ -1,162 +1,12 @@
 ---
-layout: page
+layout: project
+short: PEPR
 title: "PEPR: Privileged Event-based Predictive Regularization for Domain Generalization"
 description: CVPR 2026 Findings
 img: assets/img/projects/pepr/teaser.png
 importance: 2
 category: research
 permalink: /projects/pepr/
-_styles: >
-  .project-header { text-align: center; margin-bottom: 2rem; }
-  .project-authors { font-size: 1.05rem; margin-bottom: 0.6rem; }
-  .project-authors a { color: var(--global-theme-color); }
-  .project-venue-badge {
-    display: inline-block;
-    background: var(--global-theme-color);
-    color: #fff;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 5px 16px;
-    border-radius: 20px;
-    margin-bottom: 0.4rem;
-  }
-  .project-venue-note {
-    display: inline-block;
-    font-size: 0.8rem;
-    color: var(--global-text-color-light);
-    margin-left: 0.4rem;
-  }
-  .project-links { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0 2rem; }
-  .project-links a {
-    border: 1.5px solid var(--global-theme-color);
-    color: var(--global-theme-color);
-    padding: 5px 18px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
-  }
-  .project-links a:hover { background: var(--global-theme-color); color: #fff; text-decoration: none; }
-  .section-title {
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 2px solid var(--global-theme-color);
-    color: var(--global-text-color);
-  }
-  .tldr-wrapper {
-    background: var(--global-card-bg-color);
-    border-radius: 12px;
-    padding: 1.75rem 2rem;
-    margin: 1rem 0 2rem;
-    border: 1px solid var(--global-divider-color);
-  }
-  .tldr-depth-control { display: flex; justify-content: center; margin-bottom: 1.4rem; }
-  .tldr-depth-btn {
-    padding: 0.35rem 1.6rem;
-    border: 1.5px solid var(--global-theme-color);
-    background: transparent;
-    color: var(--global-theme-color);
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 500;
-    transition: background 0.15s, color 0.15s;
-    outline: none;
-  }
-  .tldr-depth-btn:first-child { border-radius: 20px 0 0 20px; border-right: none; }
-  .tldr-depth-btn:last-child  { border-radius: 0 20px 20px 0; border-left: none; }
-  .tldr-depth-btn:nth-child(2){ border-left: none; border-right: none; }
-  .tldr-depth-btn.tldr-active { background: var(--global-theme-color); color: #fff; }
-  .tldr-panel { font-size: 0.98rem; line-height: 1.75; text-align: justify; }
-  .tldr-tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--global-theme-color);
-    border: 1px solid var(--global-theme-color);
-    border-radius: 4px;
-    padding: 1px 6px;
-    margin-right: 0.5rem;
-    vertical-align: middle;
-  }
-  .contrib-card {
-    background: var(--global-card-bg-color);
-    border: 1px solid var(--global-divider-color);
-    border-radius: 10px;
-    padding: 1.2rem 1.4rem;
-    height: 100%;
-    transition: box-shadow 0.2s;
-  }
-  .contrib-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
-  .contrib-card-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.7rem;
-    height: 1.7rem;
-    background: var(--global-theme-color);
-    color: #fff;
-    border-radius: 50%;
-    font-size: 0.78rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-  }
-  .contrib-card h6 {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--global-theme-color);
-    margin-bottom: 0.4rem;
-  }
-  .contrib-card p { font-size: 0.88rem; line-height: 1.6; margin: 0; }
-  .method-box {
-    background: var(--global-card-bg-color);
-    border-left: 4px solid var(--global-theme-color);
-    border-radius: 0 8px 8px 0;
-    padding: 1.2rem 1.5rem;
-    margin: 1rem 0;
-    font-size: 0.95rem;
-    line-height: 1.7;
-  }
-  .citation-block {
-    background: var(--global-card-bg-color);
-    border: 1px solid var(--global-divider-color);
-    border-radius: 8px;
-    padding: 1.2rem 1.5rem;
-    font-family: monospace;
-    font-size: 0.82rem;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    overflow-x: auto;
-    position: relative;
-  }
-  .copy-btn {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.6rem;
-    padding: 3px 10px;
-    font-size: 0.75rem;
-    border: 1px solid var(--global-theme-color);
-    color: var(--global-theme-color);
-    background: transparent;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-  }
-  .copy-btn:hover { background: var(--global-theme-color); color: #fff; }
-  .img-placeholder {
-    background: var(--global-card-bg-color);
-    border: 2px dashed var(--global-divider-color);
-    border-radius: 8px;
-    padding: 3rem 1rem;
-    text-align: center;
-    color: var(--global-text-color-light);
-    font-size: 0.9rem;
-  }
 ---
 
 <!-- ===================== HEADER ===================== -->
@@ -172,9 +22,9 @@ _styles: >
     <span class="project-venue-note">Findings</span>
   </div>
   <div class="project-links">
-    <a href="https://arxiv.org/abs/2602.04583">📄 arXiv</a>
-    <a href="https://miccunifi.github.io/PEPR/">🌐 Original page</a>
-    <a href="https://github.com/miccunifi/PEPR">💻 Code</a>
+    <a href="https://arxiv.org/abs/2602.04583"><i class="ai ai-arxiv"></i> arXiv</a>
+    <a href="https://miccunifi.github.io/PEPR/"><i class="fa-solid fa-globe"></i> Original page</a>
+    <a href="https://github.com/miccunifi/PEPR"><i class="fa-brands fa-github"></i> Code</a>
   </div>
 </div>
 

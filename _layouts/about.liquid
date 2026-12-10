@@ -1,80 +1,87 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+{% assign socials = site.data.socials %}
+<div class="post home">
+  <!-- Hero: name, bio, links (left) + portrait (right) -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-name">
+        {% if site.title == 'blank' %}
+          {{ site.first_name }}
+          {{ site.middle_name }}
+          {{ site.last_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+      </h1>
+      <div class="grad-bar"></div>
+      {% if page.subtitle %}
+        <p class="hero-subtitle">{{ page.subtitle }}</p>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
+      <div class="hero-bio">{{ content }}</div>
+
+      <nav class="hero-links" aria-label="Contact and profiles">
+        {% if socials.email %}
+          <a class="header-link" href="mailto:{{ socials.email | encode_email }}"><i class="fa-solid fa-envelope"></i>Email</a>
         {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
+        {% if socials.scholar_userid %}
+          <a class="header-link" href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"
+            ><i class="ai ai-google-scholar"></i>Scholar</a
+          >
         {% endif %}
+        {% if socials.github_username %}
+          <a class="header-link" href="https://github.com/{{ socials.github_username }}"><i class="fa-brands fa-github"></i>GitHub</a>
+        {% endif %}
+        {% if socials.linkedin_username %}
+          <a class="header-link" href="https://www.linkedin.com/in/{{ socials.linkedin_username }}"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+        {% endif %}
+        {% if socials.x_username %}
+          <a class="header-link" href="https://x.com/{{ socials.x_username }}"><i class="fa-brands fa-x-twitter"></i>X</a>
+        {% endif %}
+        <a class="header-link" href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-file-lines"></i>CV</a>
+      </nav>
+    </div>
+
+    {% if page.profile and page.profile.image %}
+      <div class="hero-photo">
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        {%
+          include figure.liquid loading="eager" path=profile_image_path class="hero-portrait" sizes="(min-width: 768px) 300px, 70vw"
+          alt=page.profile.image cache_bust=true
+        %}
       </div>
     {% endif %}
+  </section>
 
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
+  <!-- News -->
+  {% if page.announcements and page.announcements.enabled %}
+    <section class="home-section">
+      <h2 class="section-heading">News</h2>
+      <div class="grad-bar small"></div>
       {% include news.liquid limit=true %}
-    {% endif %}
+    </section>
+  {% endif %}
 
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
+  <!-- Latest posts -->
+  {% if page.latest_posts and page.latest_posts.enabled %}
+    <section class="home-section">
+      <h2 class="section-heading">Latest posts</h2>
+      <div class="grad-bar small"></div>
       {% include latest_posts.liquid %}
-    {% endif %}
+    </section>
+  {% endif %}
 
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
+  <!-- Selected papers -->
+  {% if page.selected_papers %}
+    <section class="home-section">
+      <h2 class="section-heading">Selected Publications</h2>
+      <div class="grad-bar small"></div>
       {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+      <p class="section-more">
+        <a class="pill-link" href="{{ '/publications/' | relative_url }}">All publications <i class="fa-solid fa-arrow-right"></i></a>
+      </p>
+    </section>
+  {% endif %}
 </div>
