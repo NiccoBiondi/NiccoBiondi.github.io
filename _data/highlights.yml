@@ -27,6 +27,11 @@ pobitzer2027painting:
   - Enables fine-grained guidance of video generation for both forward painting and reverse "unpainting".
   - Outperforms existing control baselines and is competitive with or better than state-of-the-art painting-process methods.
 
+liu2027semantic:
+  - Proposes **SRVQ**, which frames sign language generation as a two-level process, from _what_ to sign (semantics) to _how_ to sign it (kinematics).
+  - A single residual quantizer whose **first level encodes sign content** and whose later levels refine pose, handshape, trajectory and body coordination.
+  - On CSL-Daily and Phoenix-2014T reaches R@1 of 82.3 and 70.3, **+30 and +46 points over the previous state of the art**.
+
 singha2026distmoe:
   - Proposes **DistMoE**, a mixture-of-experts approach for **distributed visual instruction tuning** of MLLMs on private, domain-specific client data.
   - A public-anchored composition stage (routers + lightweight adapters, isotropic regularization) merges client experts **without cross-client rehearsal**.
@@ -91,3 +96,33 @@ giuliani2026continual:
   - "Formulates facial deepfake detection as **rehearsal-free dataset-incremental learning**: the task stays real-vs-fake while new generators arrive and past fakes are never stored."
   - Proposes **CFD-RR**, which encodes each image by its cosine similarities to a fixed set of **real facial anchors** on a frozen backbone, so only a linear head (0.02M params) is updated.
   - Introduces the **HQFD** benchmark (FFHQ vs. StyleGAN 1/2/3/XL and SD 1.4/2.1) and reaches the best forgetting and forward transfer on HQFD and CDDB.
+
+ricci2026shoplifting:
+  - System-level study of **video representations and temporal models** for shoplifting detection in retail CCTV.
+  - Compares a privacy-oriented pose-only pipeline with full-frame **video foundation models** paired with six temporal anomaly scorers, on three datasets.
+  - Finds that the scorer architecture materially affects performance and that video foundation models show a sensitivity-selectivity trade-off. **Oral** at RetailVision, ECCV 2026.
+
+isotton2026keepsign:
+  - "**KeepSign** recovers the handshape and the face that mesh estimators lose to **motion blur and hand-over-face occlusion** in 3D sign language motion."
+  - Scores per-frame reliability of hands and face and fills unreliable frames from reliable neighbors, guided by sign phonology (held handshapes copied, mouthings inferred).
+  - Cuts recognition WER by up to 6.0 points and raises translation BLEU-4 by up to 4.6 points on two benchmarks.
+
+garosi2026compatible:
+  - New continual-learning setting where the **base MLLM is replaced mid-stream** and learning resumes without past task data.
+  - Proposes **CoBe**, which writes a _task bequest_ (web-retrieved images, generated questions and model answers) after each task, before forgetting sets in; no original examples are stored.
+  - Across 72 configurations reaches 38 compatible replacements (vs. at most 10 for baselines) and beats the old system in 61.
+
+correnti2026horus:
+  - "**Horus** is a family of MRI foundation models that reads a scan at a **chosen grain**: one token per cell of a given size in millimeters, at any voxel spacing, without resampling."
+  - A learned continuous kernel embeds each cell and hybrid linear attention keeps the whole scan in context, so the frozen encoder can also zoom in only where needed.
+  - Pretrained on 977,613 brain MRI volumes; highest win rates against eleven MRI foundation models on 33 brain and body tasks.
+
+albisani2026medgres:
+  - Introduces **MedGRES**, where an anatomical expression may refer to **several, one or no structures**, and spatial terms are resolved in the patient or the image frame they state.
+  - Builds **gRefMED**, the first generalized referring segmentation benchmark for CT and MRI, with 102K slices at four rotations and 6.9M expressions.
+  - Shows that frame-aware spatial reasoning and abstaining on absent structures remain open problems for six medical and general models.
+
+ricci2024hyperspherical:
+  - Uses **hyperspherical simplex representations** from softmax outputs and logits as a shared geometric reference for backward-compatible retrieval across independently trained models.
+  - Derives a deterministic linear transformation that realigns class prototypes when **new classes expand the simplex**.
+  - Proves geometric conditions under which the compatibility inequalities hold in expectation, and is competitive on standard benchmarks with no compatibility losses, learned mappings or architecture changes.

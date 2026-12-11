@@ -170,9 +170,36 @@ permalink: /projects/cfd-rr/
   All methods share the same ResNet-50 backbone, and no method replays previous fake samples.
   We report final Continual AUC (C-AUC, higher is better) and Backward Transfer (BWT-AUC, closer
   to zero means less forgetting). Joint training keeps all past fakes and serves as an upper bound.
+  The curves show how C-AUC evolves as each new generator is added: a flat line means nothing is forgotten.
 </p>
 
 <h5 style="margin-top:1.5rem; font-weight:700;">HQFD (6 generators, 4 task orders)</h5>
+<div class="cauc-curves" style="background:#fff; border-radius:8px; padding:0.8rem 0.6rem 0.4rem; margin:0.8rem 0 1rem;">
+  <img src="/assets/img/projects/cfd_rr/cauc_legend.png" alt="Legend: Baseline, iCaRL, FD, KD, EWC, UCIR, DER++, Ours, Joint, Cumulative" style="display:block; width:100%; max-width:900px; margin:0 auto 0.6rem;" loading="lazy" />
+  <div class="row g-2" style="color:#333;">
+    <div class="col-6 col-md-3 mb-2">
+      <img src="/assets/img/projects/cfd_rr/ffhq_seqA_cauc.png" alt="C-AUC curve, Chronological" style="width:100%;" loading="lazy" />
+      <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">Chronological</div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <img src="/assets/img/projects/cfd_rr/ffhq_seqB_cauc.png" alt="C-AUC curve, GAN first" style="width:100%;" loading="lazy" />
+      <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">GAN first</div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <img src="/assets/img/projects/cfd_rr/ffhq_seqC_cauc.png" alt="C-AUC curve, Diffusion first" style="width:100%;" loading="lazy" />
+      <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">Diffusion first</div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <img src="/assets/img/projects/cfd_rr/ffhq_seqD_cauc.png" alt="C-AUC curve, Random" style="width:100%;" loading="lazy" />
+      <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">Random</div>
+    </div>
+  </div>
+</div>
+<div class="caption" style="text-align:center; font-size:0.85rem; color:var(--global-text-color-light); margin-bottom:1rem;">
+  C-AUC after each step on HQFD; the x-axis lists the generators in the order they arrive. CFD-RR (thick orange) stays
+  close to the Joint and Cumulative upper bounds in every order, while the other methods drop sharply when the
+  generator family changes.
+</div>
 <div class="results-highlight">
   <table>
     <thead>
@@ -200,6 +227,31 @@ permalink: /projects/cfd-rr/
 </div>
 
 <h5 style="margin-top:1.5rem; font-weight:700;">CDDB (heterogeneous fake-media streams)</h5>
+<div class="cauc-curves" style="background:#fff; border-radius:8px; padding:0.8rem 0.6rem 0.4rem; margin:0.8rem 0 1rem;">
+  <img src="/assets/img/projects/cfd_rr/cauc_legend.png" alt="Legend: Baseline, iCaRL, FD, KD, EWC, UCIR, DER++, Ours, Joint, Cumulative" style="display:block; width:100%; max-width:900px; margin:0 auto 0.6rem;" loading="lazy" />
+  <div class="row g-2" style="color:#333;">
+    <div class="col-6 col-md-3 mb-2">
+      <img src="/assets/img/projects/cfd_rr/cddb_easy_cauc.png" alt="C-AUC curve, Easy (7 tasks)" style="width:100%;" loading="lazy" />
+      <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">Easy (7 tasks)</div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <img src="/assets/img/projects/cfd_rr/cddb_hard_cauc.png" alt="C-AUC curve, Hard (5 tasks)" style="width:100%;" loading="lazy" />
+      <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">Hard (5 tasks)</div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <img src="/assets/img/projects/cfd_rr/cddb_long_cauc.png" alt="C-AUC curve, Long (12 tasks)" style="width:100%;" loading="lazy" />
+      <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">Long (12 tasks)</div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <img src="/assets/img/projects/cfd_rr/cddb_groupedlong_cauc.png" alt="C-AUC curve, Grouped Long (4 tasks)" style="width:100%;" loading="lazy" />
+      <div class="caption mt-1" style="text-align:center; font-size:0.85rem;">Grouped Long (4 tasks)</div>
+    </div>
+  </div>
+</div>
+<div class="caption" style="text-align:center; font-size:0.85rem; color:var(--global-text-color-light); margin-bottom:1rem;">
+  C-AUC after each step on the four CDDB protocols. The longer the sequence, the wider the gap between CFD-RR and
+  the other rehearsal-free methods.
+</div>
 <div class="results-highlight">
   <table>
     <thead>
