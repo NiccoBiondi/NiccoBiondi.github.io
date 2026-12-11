@@ -28,7 +28,7 @@ permalink: /projects/cfd-rr/
     <!-- Replace href="#" and drop class="link-soon" once each link is available -->
     <a href="#" class="link-soon"><i class="fa-solid fa-file-lines"></i> Paper (coming soon)</a>
     <a href="https://github.com/NiccoBiondi/CVIU2026_CFD-RR"><i class="fa-brands fa-github"></i> Code</a>
-    <a href="#" class="link-soon"><i class="fa-solid fa-database"></i> HQFD Dataset (coming soon)</a>
+    <a href="https://github.com/NiccoBiondi/CVIU2026_CFD-RR#2-data-building-hqfd"><i class="fa-solid fa-database"></i> HQFD Dataset</a>
   </div>
 </div>
 
